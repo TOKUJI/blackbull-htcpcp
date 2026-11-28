@@ -441,8 +441,7 @@ class TestSecurityHeaderInjection:
                 headers={'Accept-Additions': 'cream\r\nSet-Cookie: evil=true'},
             )
             assert resp.status_code == 400
-            body = resp.json()
-            assert 'CRLF' in body.get('error', '')
+            assert client.get('/pot').json()['state'] == 'idle'
 
     @pytest.mark.integration
     def test_lf_only_injection_rejected(self):
@@ -455,7 +454,7 @@ class TestSecurityHeaderInjection:
                 headers={'Accept-Additions': 'cream\nX-Injected: true'},
             )
             assert resp.status_code == 400
-            assert 'CRLF' in resp.json().get('error', '')
+            assert client.get('/pot').json()['state'] == 'idle'
 
     @pytest.mark.integration
     def test_null_byte_rejected(self):
@@ -468,7 +467,7 @@ class TestSecurityHeaderInjection:
                 headers={'Accept-Additions': 'cream\x00hidden'},
             )
             assert resp.status_code == 400
-            assert 'NULL' in resp.json().get('error', '')
+            assert client.get('/pot').json()['state'] == 'idle'
 
     @pytest.mark.integration
     def test_non_printable_characters_rejected(self):

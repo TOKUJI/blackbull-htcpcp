@@ -1,0 +1,15 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '37 1 * * 1'  # Monday 10:37 JST
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: ./.github/workflows/package.yml
