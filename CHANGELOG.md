@@ -8,6 +8,8 @@ commitment.
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-22
+
 ### Fixed
 
 - The minimum BlackBull version is now 0.61.0.  On 0.60.0, which the
