@@ -8,6 +8,11 @@ commitment.
 
 ## [Unreleased]
 
+### Fixed
+
+- The minimum BlackBull version is now 0.61.0.  On 0.60.0, which the
+  previous requirement allowed, every request to the pot was answered 400.
+
 ## [0.4.0] — 2026-07-27
 
 ### Changed
