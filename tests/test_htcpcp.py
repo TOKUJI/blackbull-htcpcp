@@ -362,15 +362,14 @@ class TestMethodRouting:
             assert 'ready' in resp.json()
 
     @pytest.mark.integration
-    def test_unknown_custom_method_returns_405(self):
-        """A truly unknown method (FROBNICATE) → 405.
-        Already works: HTTPMethod('FROBNICATE') raises ValueError
-        in _dispatch, mapping to 405."""
+    def test_unknown_custom_method_is_refused(self):
+        """A method no route registers (FROBNICATE) is refused: BlackBull
+        answers 501 since 0.86.0 and 405 before."""
         app = BlackBull()
         HtcpcpExtension(app=app)
         with TestClient(app) as client:
             resp = client.request('FROBNICATE', '/pot')
-            assert resp.status_code == 405
+            assert resp.status_code in (405, 501)
 
 
 # ===========================================================================

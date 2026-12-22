@@ -38,11 +38,11 @@ classifiers = [
 # `read_body`.  Since 0.1.1 the routes are registered with the real
 # RFC 2324 verbs (BREW / PROPFIND / WHEN), which require BlackBull's
 # custom-method dispatch — first available in 0.42.1.  Since 0.4.0
-# the extension uses BlackBull's native `Connection` API (v0.60.0+)
+# the extension uses BlackBull's native `Connection` API (v0.61.0+)
 # instead of the raw ASGI `scope` dict, so the dependency floor is
 # raised accordingly.
 dependencies = [
-    "blackbull >= 0.60.0",
+    "blackbull >= 0.61.0",
 ]
 
 [project.urls]
@@ -56,7 +56,7 @@ Issues = "https://github.com/TOKUJI/blackbull-htcpcp/issues"
 testing = [
     "pytest",
     "pytest-asyncio",
-    "blackbull[testing] >= 0.60.0",
+    "blackbull[testing] >= 0.61.0",
 ]
 
 [tool.pytest.ini_options]
